@@ -1,4 +1,76 @@
 includes:
-  - ~/.config/miracle-wm/user-config.yaml
+  - user-config.yaml
+action_key: meta
+default_action_overrides:
+  - name: quit_compositor
+    action: down
+    key: underscore
+    modifiers:
+      - shift
+      - ctrl
+      - primary
+custom_actions:
+  - command: pamixer -d 10
+    action: down
+    key: XF86AudioLowerVolume
+    modifiers:
+      []
+  - command: pamixer -t
+    action: down
+    key: XF86AudioMute
+    modifiers:
+      []
+  - command: pamixer -i 10
+    action: down
+    key: XF86AudioRaiseVolume
+    modifiers:
+      []
+  - command: brightnessctl s 100-
+    action: down
+    key: XF86MonBrightnessDown
+    modifiers:
+      []
+  - command: brightnessctl s +100
+    action: down
+    key: XF86MonBrightnessUp
+    modifiers:
+      []
+inner_gaps:
+  x: 8
+  y: 8
+outer_gaps:
+  x: 12
+  y: 12
+startup_apps:
+  - command: moonswing
+    in_systemd_scope: true
+terminal: kitty
+resize_jump: 50
+border:
+  size: 2
+  radius: 4
+  color: 0xbd93f9ff
+  focus_color: 0x50fa7bff
+animations:
+  - event: workspace_switch
+    duration: 0.219999999
+    parts:
+      - type: fade
+        function: ease_out_quart
+        c1: 1.20000005
+        c2: 1.83000004
+        c3: 2.20000005
+        c4: 2.09439516
+        c5: 1.39626336
+        n1: 7.5625
+        d1: 2.75
+blur:
+  enabled: true
+  passes: 2
+  offset: 2
+  noise: 0.02
+  brightness: 1.0
+  saturation: 1.1
+  ignore_alpha: 0.2
 cursor:
   theme: Bibata-Modern-Classic

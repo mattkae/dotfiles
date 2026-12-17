@@ -171,35 +171,8 @@ mkdir -p "$HOME/.config/.newsboat"
 cp "config/newsboat/config" "$HOME/.config/.newsboat/"
 
 info "Copying miracle-wm config..."
-mkdir -p "$HOME/.config/miracle-wm/plugins"
+mkdir -p "$HOME/.config/miracle-wm"
 cp "config/miracle-wm/config.yaml" "$HOME/.config/miracle-wm/"
-
-# Each branch publishes its own wasm under the "nightly-<branch>" tag (slashes
-# replaced with dashes); master publishes to plain "nightly". Try the tag for the
-# checked-out branch first and fall back to nightly if it hasn't been built yet.
-GIT_BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo master)
-if [[ -z "$GIT_BRANCH" || "$GIT_BRANCH" == "HEAD" || "$GIT_BRANCH" == "master" ]]; then
-  WASM_TAG="nightly"
-else
-  WASM_TAG="nightly-${GIT_BRANCH//\//-}"
-fi
-WASM_DEST="$HOME/.config/miracle-wm/plugins/matts_config.wasm"
-WASM_TMP=$(mktemp)
-download_wasm() {
-  curl -fSL -o "$WASM_TMP" \
-    "https://github.com/mattkae/dotfiles/releases/download/$1/matts_config.wasm"
-}
-info "Downloading the WebAssembly plugin for branch '$GIT_BRANCH' (release '$WASM_TAG')..."
-if ! download_wasm "$WASM_TAG"; then
-  if [[ "$WASM_TAG" != "nightly" ]]; then
-    info "No release found for '$WASM_TAG', falling back to 'nightly'..."
-    download_wasm nightly
-  else
-    error "Failed to download the WebAssembly plugin."
-    exit 1
-  fi
-fi
-mv -f "$WASM_TMP" "$WASM_DEST"
 
 info "Copying local bin files..."
 mkdir -p ~/.local/bin
