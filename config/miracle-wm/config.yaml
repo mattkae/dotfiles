@@ -1,3 +1,5 @@
+includes:
+  - user-config.yaml
 action_key: meta
 default_action_overrides:
   - name: quit_compositor
@@ -21,6 +23,16 @@ custom_actions:
   - command: pamixer -i 10
     action: down
     key: XF86AudioRaiseVolume
+    modifiers:
+      []
+  - command: brightnessctl s 100-
+    action: down
+    key: XF86MonBrightnessDown
+    modifiers:
+      []
+  - command: brightnessctl s +100
+    action: down
+    key: XF86MonBrightnessUp
     modifiers:
       []
 inner_gaps:
