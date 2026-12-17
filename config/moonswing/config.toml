@@ -1,0 +1,227 @@
+# moonswing shell configuration.
+#
+# Installed to ~/.config/moonswing/config.toml by scripts/moonswing.sh, which
+# replaces every @HOME@ below with the installing user's home directory
+# (moonswing wants absolute paths for wallpapers).
+#
+# moonswing rewrites the installed file whenever a setting changes, so treat
+# this copy as the seed, not as a mirror of the live file.
+
+theme = 'glassy-custom-3'
+
+[panels.top]
+height = 36
+padding_horizontal = 16
+anchor = 'top'
+layer = 'top'
+
+[panels.top.layout]
+left = ['workspaces']
+center = ['clock']
+right = ['screen_recorder', 'weather', 'todo', 'keyboard_layout', 'quick_settings']
+
+[panels.bottom]
+height = 36
+padding_horizontal = 16
+anchor = 'bottom'
+layer = 'top'
+
+[panels.bottom.layout]
+left = ['media_player', 'system_tray']
+center = ['dock']
+right = ['launcher', 'notifications', 'clipboard']
+
+# Desktop file IDs that are not installed are skipped silently.
+[modules.dock]
+apps = ['firefox_firefox', 'google-chrome', 'org.gnome.Nautilus', 'emacs', 'dev.zed.Zed', 'com.adamcake.Bolt', 'thunderbird', 'bolt-runescape-launcher_bolt-runescape-launcher', 'mattermost-desktop_mattermost-desktop', 'discord']
+icon_size = 24
+show_app_directory = true
+
+[modules.weather]
+unit = 'fahrenheit'
+refresh_minutes = 30
+
+[modules.battery]
+poll_seconds = 30
+
+[modules.clock]
+show_date = true
+timer_sound = 'ding'
+timer_volume = 0.7
+show_seconds = false
+show_week_number = false
+show_year = false
+show_weekday = true
+hour_format = '24'
+
+[[modules.clock.quick_timers]]
+name = 'Coffee'
+duration = '4m'
+
+[[modules.clock.quick_timers]]
+name = 'Tomato'
+duration = '25m'
+
+[modules.keyboard_layout]
+hide_when_single = true
+uppercase = false
+
+[modules.media_player]
+max_text_width = 200.0
+
+[modules.system_tray]
+icon_size = 16
+collapsed_overlap = 10
+expanded_spacing = 6
+
+[modules.system_monitor]
+poll_seconds = 1
+temp_unit = 'celsius'
+
+[modules.notifications]
+sound = 'chime'
+sound_volume = 0.7
+width = 320
+animation_curve = 'ease_in_out'
+animation_duration = 250
+animation = 'fade'
+
+[modules.screenshot]
+copy_to_clipboard = true
+delay_seconds = 0
+show_cursor = true
+
+[modules.screen_recorder]
+fps = 30
+container = 'mp4'
+quality = 23
+show_cursor = true
+
+[modules.clipboard]
+width = 240
+side = 'right'
+animation = 'fade'
+
+[modules.workspaces]
+show_app_icons = true
+icon_size = 14
+max_icons = 12
+show_labels = true
+
+# The rotation set is downloaded by scripts/assets.sh.
+[background]
+fit = 'fill'
+interval_minutes = 5
+transition = 'random'
+
+[[background.entries]]
+path = '@HOME@/.local/share/wallpapers/rotation/Dracula.png'
+shown = true
+
+[[background.entries]]
+path = '@HOME@/.local/share/wallpapers/rotation/Ghost.png'
+shown = true
+
+[[background.entries]]
+path = '@HOME@/.local/share/wallpapers/rotation/Hand.png'
+shown = true
+
+[[background.entries]]
+path = '@HOME@/.local/share/wallpapers/rotation/Kraken.png'
+shown = true
+
+[[background.entries]]
+path = '@HOME@/.local/share/wallpapers/rotation/Protruding Squares.png'
+shown = true
+
+[[background.entries]]
+path = '@HOME@/.local/share/wallpapers/rotation/Rainbow 1.png'
+shown = true
+
+[[background.entries]]
+path = '@HOME@/.local/share/wallpapers/rotation/Rainbow 2.png'
+shown = true
+
+[[background.entries]]
+path = '@HOME@/.local/share/wallpapers/rotation/Ship.png'
+shown = true
+
+[[background.entries]]
+path = '@HOME@/.local/share/wallpapers/rotation/Tree.png'
+shown = true
+
+[[background.entries]]
+path = '@HOME@/.local/share/wallpapers/rotation/Waves 1.png'
+shown = true
+
+[desktop]
+enabled = true
+cell_width = 96.0
+cell_height = 96.0
+spacing = 12.0
+padding = 16.0
+icon_size = 32.0
+show_labels = true
+items = []
+
+[[desktop.widgets]]
+id = 'weather'
+type = 'weather'
+column = 11
+row = 7
+column_span = 3
+row_span = 2
+
+[[desktop.widgets]]
+id = 'moon_phase'
+type = 'moon_phase'
+column = 14
+row = 7
+column_span = 3
+row_span = 2
+
+[lock]
+background = '@HOME@/.local/share/wallpapers/lockscreen.png'
+fit = 'fill'
+show_username = true
+blur_sigma = 18.0
+
+[shortcuts]
+open_settings = 'super+s'
+open_launcher = 'super+d'
+open_emoji = 'ctrl+shift+e'
+open_power_menu = 'shift+super+e'
+switch_windows = 'alt+tab'
+switch_windows_back = 'alt+shift+tab'
+screenshot_area = 'print'
+record_screen = 'super+print'
+power_button = 'poweroff'
+
+[power]
+key_action = 'menu'
+inhibit_logind = true
+
+[screenshare]
+enabled = true
+preview_fps = 10
+max_fps = 0
+
+[keyboard]
+
+[[keyboard.sources]]
+layout = 'us'
+
+[notifications]
+silenced = false
+
+[google]
+calendars = ['primary']
+todo_sync = true
+refresh_minutes = 10
+show_in_calendar = true
+
+[caldav]
+show_in_calendar = false
+
+[news]
+sources = ['ap', 'reuters', 'npr']

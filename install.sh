@@ -174,6 +174,9 @@ info "Copying miracle-wm config..."
 mkdir -p "$HOME/.config/miracle-wm"
 cp "config/miracle-wm/config.yaml" "$HOME/.config/miracle-wm/"
 
+info "Copying moonswing config..."
+. $PWD/scripts/moonswing.sh
+
 info "Copying local bin files..."
 mkdir -p ~/.local/bin
 cp -rf local/bin/* ~/.local/bin/
